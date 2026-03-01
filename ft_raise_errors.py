@@ -12,22 +12,22 @@ def check_plant_health(
 ) -> str:
     """
     Validates plant health parameters.
-    
+
     Args:
         plant_name: Name of the plant (must not be empty)
         water_level: Water level (1-10)
         sunlight_hours: Hours of sunlight (2-12)
-        
+
     Returns:
         Success message if all parameters are valid
-        
+
     Raises:
         ValueError: If any parameter is invalid
     """
     # Check plant name
     if not plant_name or plant_name.strip() == "":
         raise ValueError("Plant name cannot be empty!")
-    
+
     # Check water level
     if water_level < 1:
         raise ValueError(
@@ -37,7 +37,7 @@ def check_plant_health(
         raise ValueError(
             f"Water level {water_level} is too high (max 10)"
         )
-    
+
     # Check sunlight hours
     if sunlight_hours < 2:
         raise ValueError(
@@ -47,7 +47,7 @@ def check_plant_health(
         raise ValueError(
             f"Sunlight hours {sunlight_hours} is too high (max 12)"
         )
-    
+
     return f"Plant '{plant_name}' is healthy!"
 
 
@@ -93,19 +93,19 @@ def test_plant_checks() -> None:
     Main test function demonstrating error raising.
     """
     print("=== Garden Plant Health Checker ===\n")
-    
+
     test_good_values()
     print()
-    
+
     test_empty_plant_name()
     print()
-    
+
     test_bad_water_level()
     print()
-    
+
     test_bad_sunlight_hours()
     print()
-    
+
     print("All error raising tests completed!")
 
 
