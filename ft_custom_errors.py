@@ -23,11 +23,11 @@ class WaterError(GardenError):
 def check_plant_status(plant_name: str, is_healthy: bool) -> None:
     """
     Checks plant status and raises PlantError if unhealthy.
-    
+
     Args:
         plant_name: Name of the plant
         is_healthy: Whether the plant is healthy
-        
+
     Raises:
         PlantError: If plant is not healthy
     """
@@ -38,10 +38,10 @@ def check_plant_status(plant_name: str, is_healthy: bool) -> None:
 def check_water_level(water_amount: int) -> None:
     """
     Checks water tank level and raises WaterError if insufficient.
-    
+
     Args:
         water_amount: Amount of water in tank
-        
+
     Raises:
         WaterError: If water level is too low
     """
@@ -70,12 +70,12 @@ def test_water_error() -> None:
 def test_catching_all_garden_errors() -> None:
     """Demonstrates catching all garden errors with base class."""
     print("Testing catching all garden errors...")
-    
+
     error_scenarios = [
         lambda: check_plant_status("tomato", False),
         lambda: check_water_level(5),
     ]
-    
+
     for scenario in error_scenarios:
         try:
             scenario()
@@ -88,16 +88,16 @@ def test_custom_errors() -> None:
     Main test function demonstrating custom error types.
     """
     print("=== Custom Garden Errors Demo ===\n")
-    
+
     test_plant_error()
     print()
-    
+
     test_water_error()
     print()
-    
+
     test_catching_all_garden_errors()
     print()
-    
+
     print("All custom error types work correctly!")
 
 

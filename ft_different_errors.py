@@ -31,9 +31,9 @@ def demonstrate_file_not_found_error() -> None:
     print("Testing FileNotFoundError...")
     try:
         with open("missing.txt", "r") as f:
-            content = f.read()
-    except FileNotFoundError as e:
-        print(f"Caught FileNotFoundError: No such file 'missing.txt'")
+            f.read()
+    except FileNotFoundError:
+        print("Caught FileNotFoundError: No such file 'missing.txt'")
 
 
 def demonstrate_key_error() -> None:
@@ -42,6 +42,7 @@ def demonstrate_key_error() -> None:
     try:
         garden_data = {"tomato": 5, "lettuce": 3}
         plant_count = garden_data["missing_plant"]
+        print(f"Plant count: {plant_count}")
     except KeyError as e:
         print(f"Caught KeyError: {e}")
 
@@ -49,13 +50,13 @@ def demonstrate_key_error() -> None:
 def demonstrate_multiple_errors() -> None:
     """Demonstrates catching multiple error types together."""
     print("Testing multiple errors together...")
-    
+
     test_operations = [
         lambda: int("invalid"),
         lambda: 10 / 0,
         lambda: {"key": "value"}["missing"],
     ]
-    
+
     for operation in test_operations:
         try:
             operation()
@@ -75,22 +76,22 @@ def test_error_types() -> None:
     Tests all different error types and shows program resilience.
     """
     print("=== Garden Error Types Demo ===\n")
-    
+
     demonstrate_value_error()
     print()
-    
+
     demonstrate_zero_division_error()
     print()
-    
+
     demonstrate_file_not_found_error()
     print()
-    
+
     demonstrate_key_error()
     print()
-    
+
     demonstrate_multiple_errors()
     print()
-    
+
     print("All error types tested successfully!")
 
 
